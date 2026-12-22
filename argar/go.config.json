@@ -1,0 +1,5 @@
+{
+    "chunking" : 100,
+    "metadata" : true,
+    "port" : 8080
+}

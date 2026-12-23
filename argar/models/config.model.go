@@ -5,3 +5,9 @@ type Config struct {
 	MetaData bool
 	Port     int
 }
+
+type Model struct {
+	ModelName string
+	Host string
+	Port int
+}

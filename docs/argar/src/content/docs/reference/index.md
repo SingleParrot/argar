@@ -8,5 +8,7 @@ Hier findest du die Referenzdokumentation für Argar.
 ## Seiten
 
 - [Go Backend](/reference/go-backend/) – Aufbau, Routen, Konfiguration und Start des Go-Service.
+- [Go Commands & Projekt-Doku](/reference/go-commands/) – Go-Befehle, Keywords und vollständige Projektdokumentation.
 - [Datenbank & Schema](/reference/database/) – PostgreSQL mit pgvector, Docker-Setup und Datenmodell.
-- [Example Reference](/reference/example/) – Beispiel einer Referenzseite und Ausgangspunkt für weitere Referenzdokumentation.
+- [Docker-Setup](/reference/docker/) – Docker Compose für PostgreSQL/pgvector und Ollama.
+- [Frontend](/reference/frontend/) – React/Vite-Frontend, Projektstruktur und Befehle.

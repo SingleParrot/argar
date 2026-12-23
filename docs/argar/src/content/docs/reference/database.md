@@ -23,23 +23,23 @@ docker compose up -d
 
 ## Schema
 
-Beim ersten Start wird `docker/db/schema.sql` ausgeführt. Aktuell aktiviert es die Erweiterung `vector` und legt die Tabelle `chunk` an:
+Beim ersten Start soll `schema.sql` über `/docker-entrypoint-initdb.d/` ausgeführt werden. Aktuell aktiviert die Datei `docker/db/schema.sql` nur die Erweiterung `vector`:
 
 ```sql
 CREATE EXTENSION IF NOT EXISTS vector;
-
-CREATE TABLE chunk (
-    chunk_id SERIAL PRIMARY KEY,
-);
 ```
 
-:::note
-Das Schema befindet sich noch im Aufbau. Die Tabelle `chunk` enthält derzeit nur den Primärschlüssel.
+:::caution[Init-Skript wird derzeit nicht gefunden]
+Das Compose-File bindet `./postgres/schema.sql` ein, die Datei liegt aber unter `docker/db/schema.sql`. Solange der Pfad nicht angepasst ist, wird beim Container-Start kein Init-Skript ausgeführt. Details siehe [Docker-Setup](/reference/docker/).
+:::
+
+:::note[Tabellen]
+Die Tabellen (`chunk`, `user`, `document`, …) sind bisher nur als GORM-Strukturen in `argar/models/app.model.go` angelegt. `db.CreateTables` in `argar/db/tables.go` loggt derzeit nur `"Creating Tables for DB"`, ein `AutoMigrate` fehlt noch.
 :::
 
 ## Datenmodell
 
-Die geplanten Entitäten im Überblick:
+Die geplanten Entitäten im Überblick (GORM-Strukturen in `argar/models/app.model.go`):
 
 1. User
 2. Document

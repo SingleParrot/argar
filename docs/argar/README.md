@@ -1,49 +1,56 @@
-# Starlight Starter Kit: Basics
+# Argar – Dokumentation
 
-[![Built with Starlight](https://astro.badg.es/v2/built-with-starlight/tiny.svg)](https://starlight.astro.build)
+Dokumentations-Website für **Argar**, ein RAG-System (Retrieval-Augmented Generation).
+Die Seite basiert auf [Astro Starlight](https://starlight.astro.build/) und liegt im Verzeichnis `docs/argar`.
 
-```
-npm create astro@latest -- --template starlight
-```
+## Entwicklung
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Alle Befehle werden im Verzeichnis `docs/argar` ausgeführt:
 
-## 🚀 Project Structure
-
-Inside of your Astro + Starlight project, you'll see the following folders and files:
-
-```
-.
-├── public/
-├── src/
-│   ├── assets/
-│   ├── content/
-│   │   └── docs/
-│   └── content.config.ts
-├── astro.config.mjs
-├── package.json
-└── tsconfig.json
+```bash
+npm install
+npm run dev      # Dev-Server auf http://localhost:4321
+npm run build    # Produktions-Build nach ./dist/
+npm run preview  # Produktions-Build lokal ansehen
 ```
 
-Starlight looks for `.md` or `.mdx` files in the `src/content/docs/` directory. Each file is exposed as a route based on its file name.
+## Inhalt
 
-Images can be added to `src/assets/` and embedded in Markdown with a relative link.
+Die Inhalte liegen in `src/content/docs/`:
 
-Static assets, like favicons, can be placed in the `public/` directory.
+```
+src/content/docs/
+├── index.mdx                  # Startseite
+├── guides/
+│   ├── getting-started.md     # Projektüberblick und Einrichtung
+│   └── 0.argar.md             # Was ist ein RAG-System?
+└── reference/
+    ├── index.md               # Referenz-Übersicht
+    ├── go-backend.md          # Go-Backend, Router und Konfiguration
+    ├── go-commands.md         # Go-Befehle, Keywords und Projektaufbau
+    ├── database.md            # PostgreSQL, pgvector und Datenmodell
+    ├── docker.md              # Docker-Setup für Datenbank und Ollama
+    └── frontend.md            # React/Vite-Frontend
+```
 
-## 🧞 Commands
+Neue Seiten werden automatisch in der Sidebar (Kategorien `guides` und `reference`) aufgenommen.
+Jede Seite braucht Frontmatter mit `title` und optional `description`:
 
-All commands are run from the root of the project, from a terminal:
+```md
+---
+title: Seitentitel
+description: Kurze Beschreibung.
+---
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+Inhalt der Seite …
+```
 
-## 👀 Want to learn more?
+## Projektüberblick
 
-Check out [Starlight’s docs](https://starlight.astro.build/), read [the Astro documentation](https://docs.astro.build), or jump into the [Astro Discord server](https://astro.build/chat).
+| Verzeichnis | Beschreibung |
+| :-- | :-- |
+| `argar/` | Go-Backend (Gin) |
+| `docker/db/` | PostgreSQL mit `pgvector` |
+| `docker/ai/` | Ollama für lokale Modelle |
+| `frontend/my-app/` | React-Frontend (Vite + TypeScript) |
+| `docs/argar/` | Diese Dokumentationsseite (Astro Starlight) |

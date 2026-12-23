@@ -1,0 +1,12 @@
+{
+  "chunkSize": 512,
+  "metaData": true,
+  "port": 8080,
+  "chunkOverlap": 50,
+  "dimension": 1024,
+  "topK": 8,
+  "scoreThreshold": 0.3,
+  "reranker": "bge-reranker-v2-m3",
+  "hybrid": true,
+  "embeddingModel": "bge-m3"
+}

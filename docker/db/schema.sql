@@ -1,5 +1,2 @@
 CREATE EXTENSION IF NOT EXISTS vector;
 
-CREATE TABLE chunk (
-    chunk_id SERIAL PRIMARY KEY,
-);

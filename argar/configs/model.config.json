@@ -1,0 +1,9 @@
+{
+	"model" : "llama:3.2b", 
+	"host" : "localhost",
+	"port" : 11345,
+	"contextWindow" : 32000,
+	"systemPrompt" : "",
+	"temperature"  : 0.3, 
+    "maxTokenOutput" : 25000
+}

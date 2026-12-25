@@ -1,12 +1,12 @@
 Argar
 =====
 
-Argar is a RAG (Retrieval-Augmented Generation) system developed to help people get information from all kinds of places into one unified chat interface. Built with a focus on modularity, privacy, and local-first execution, Argar connects your internal knowledge bases, code repositories, and local documents into an intelligent search and review assistant.
+Argar is a RAG (Retrieval-Augmented Generation) system developed to help people get information from all kinds of places into one unified chat interface. Built with a focus on modularity, privacy, and local-first execution, Argar connects your internal knowledge bases, code repositories, and local documents into an intelligent search and review assistant. Implement Button to sync Filespace with Server.
 
 🏗️ Architecture & Tech Stack
 Argar is designed as a containerized micro-architecture running entirely via Docker Compose for seamless local deployment and scaling:
 
-- **Frontend:** React 19 + Vite + TypeScript – a clean chat and management interface (currently a placeholder chat page).
+- **Frontend:** React 19 + Vite + TypeScript – chat and filespace UI with a collapsible sidebar, responsive layout, and light/dark themes.
 - **Backend API:** Go (Golang) with Gin – API routing, orchestration, and (planned) concurrent ingestion pipelines.
 - **Vector Database:** PostgreSQL + pgvector – relational data meets vector embeddings for metadata filtering and hybrid search (full-text + vector).
 - **LLM & Embeddings Backend:** Ollama – runs local models (e.g. `bge-m3` for embeddings, `llama3.2:3b` for generation), keeping data private.
@@ -24,7 +24,7 @@ Argar is designed as a containerized micro-architecture running entirely via Doc
 ├── docker/
 │   ├── db/                # PostgreSQL + pgvector
 │   └── ai/                # Ollama
-├── frontend/my-app/       # React + Vite + TypeScript frontend
+├── frontend/app/          # React + Vite + TypeScript frontend
 └── docs/argar/            # Astro Starlight documentation site
 ```
 
@@ -44,7 +44,7 @@ Key pages (also available in the running docs site):
 - `docs/argar/src/content/docs/reference/go-backend.md` – Go backend, routes, config
 - `docs/argar/src/content/docs/reference/database.md` – PostgreSQL schema and data model
 - `docs/argar/src/content/docs/reference/docker.md` – Docker setup for DB and Ollama
-- `docs/argar/src/content/docs/reference/frontend.md` – React frontend
+- `docs/argar/src/content/docs/reference/frontend/` – React frontend overview, components, theming, and backend integration
 
 🚀 Quick Start
 ```bash
@@ -59,8 +59,8 @@ docker compose exec ollama ollama pull llama3.2:3b
 cd argar && go mod tidy && go run main.go
 
 # 4. Frontend (http://localhost:5173)
-cd frontend/my-app && npm install && npm run dev
+cd frontend/app && npm install && npm run dev
 ```
 
 ⚠️ Current Status
-This project is in an early stage. The backend exposes `GET /health` and defines config/GORM models; parsers, database table creation, and config endpoints are placeholders. The frontend shows a placeholder chat page, and the DB init script is currently not mounted correctly (see `docs/argar/src/content/docs/reference/docker.md`).
+This project is in an early stage. The backend exposes `GET /health` and defines config/GORM models; parsers, database table creation, and config endpoints are placeholders. The frontend provides chat and filespace views (Markdown/PDF upload with local state), a collapsible responsive sidebar, and light/dark themes; backend API calls are left as commented `TODO` blocks. The DB init script is currently not mounted correctly (see `docs/argar/src/content/docs/reference/docker.md`).

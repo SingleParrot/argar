@@ -29,10 +29,13 @@ func main () {
 	}))
 
 	logger.Info("Gin API has been started on Port 8080.")
+	
+	//Setup
+	db.CreateTables(logger)
+
+	
 	router := routers.SetupRouter(logger)
 	router.Run(":8080")
 	fmt.Println("Go Argar Service has been started...")
-
-	//Setup
-	db.CreateTables(logger)
 }
+	

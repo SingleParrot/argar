@@ -20,7 +20,7 @@ argar/                     # Repository
 ├── docker/
 │   ├── db/                # PostgreSQL + pgvector
 │   └── ai/                # Ollama
-├── frontend/my-app/       # React + Vite + TypeScript
+├── frontend/app/          # React + Vite + TypeScript
 └── docs/argar/            # Diese Dokumentation (Astro Starlight)
 ```
 
@@ -69,14 +69,14 @@ Details: [Go Backend](/reference/go-backend/).
 
 ## 4. Frontend starten
 
-Im Verzeichnis `frontend/my-app/`:
+Im Verzeichnis `frontend/app/`:
 
 ```bash
 npm install
 npm run dev
 ```
 
-Vite startet den Dev-Server (standardmäßig auf `http://localhost:5173`). Aktuell zeigt die App nur die Platzhalter-Seite „Chat with Argar“. Details: [Frontend](/reference/frontend/).
+Vite startet den Dev-Server (standardmäßig auf `http://localhost:5173`). Die App bietet Chat- und Filespace-Ansichten mit einklappbarer Sidebar, responsivem Layout und Light-/Dark-Mode; Backend-Aufrufe sind noch als Kommentare vorbereitet. Details: [Frontend](/reference/frontend/).
 
 ## Dokumentation starten
 
@@ -102,5 +102,5 @@ Das Projekt befindet sich in einer frühen Aufbauphase:
 
 - **Backend:** Health-Endpunkt und Datenmodelle/Konfigurationsstrukturen vorhanden; Parser, DB-Tabellenerstellung und Config-Endpunkte sind Platzhalter.
 - **Datenbank:** Docker-Setup vorhanden; `schema.sql` aktiviert bisher nur die `vector`-Erweiterung.
-- **Frontend:** Vite/React-Grundgerüst mit einer Chat-Platzhalterseite.
+- **Frontend:** React/Vite-App mit Chat- und Filespace-Ansicht, einklappbarer Sidebar, Light-/Dark-Mode und vorbereiteten API-Kommentaren.
 - **Doku:** Diese Starlight-Seite.

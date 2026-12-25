@@ -30,7 +30,13 @@ src/content/docs/
     ├── go-commands.md         # Go-Befehle, Keywords und Projektaufbau
     ├── database.md            # PostgreSQL, pgvector und Datenmodell
     ├── docker.md              # Docker-Setup für Datenbank und Ollama
-    └── frontend.md            # React/Vite-Frontend
+    └── frontend/
+        ├── index.md           # React/Vite-Frontend: Überblick, Befehle, Struktur
+        ├── sidebar.md         # Einklappbare Sidebar und Navigation
+        ├── chat.md            # Chat-Ansicht und ChatMessage-Komponente
+        ├── filespace.md       # Markdown-/PDF-Upload und Dateiliste
+        ├── theming.md         # Design-Tokens, Light/Dark-Mode, Breakpoints
+        └── backend-integration.md  # Gin-API-Anbindung und TODO-Stellen
 ```
 
 Neue Seiten werden automatisch in der Sidebar (Kategorien `guides` und `reference`) aufgenommen.
@@ -52,5 +58,5 @@ Inhalt der Seite …
 | `argar/` | Go-Backend (Gin) |
 | `docker/db/` | PostgreSQL mit `pgvector` |
 | `docker/ai/` | Ollama für lokale Modelle |
-| `frontend/my-app/` | React-Frontend (Vite + TypeScript) |
+| `frontend/app/` | React-Frontend (Vite + TypeScript) |
 | `docs/argar/` | Diese Dokumentationsseite (Astro Starlight) |

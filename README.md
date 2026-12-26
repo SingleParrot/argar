@@ -1,7 +1,7 @@
 Argar
 =====
 
-Argar is a RAG (Retrieval-Augmented Generation) system developed to help people get information from all kinds of places into one unified chat interface. Built with a focus on modularity, privacy, and local-first execution, Argar connects your internal knowledge bases, code repositories, and local documents into an intelligent search and review assistant. Implement Button to sync Filespace with Server.
+Argar is a RAG (Retrieval-Augmented Generation) system developed to help people get information from all kinds of places into one unified chat interface. Built with a focus on modularity, privacy, and local-first execution, Argar connects your internal knowledge bases, code repositories, and local documents into an intelligent search and review assistant. Implement Button to sync Filespace with Server. Adding a List of history of chats. Add adding button for adding new chats.
 
 🏗️ Architecture & Tech Stack
 Argar is designed as a containerized micro-architecture running entirely via Docker Compose for seamless local deployment and scaling:

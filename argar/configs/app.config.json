@@ -2,7 +2,7 @@
   "chunkSize": 512,
   "metaData": true,
   "port": 8080,
-  "chunkOverlap": 50,
+  "chunkOverlap": 512,
   "dimension": 1024,
   "topK": 8,
   "scoreThreshold": 0.3,

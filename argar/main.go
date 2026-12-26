@@ -32,7 +32,6 @@ func main () {
 	
 	//Setup
 	db.CreateTables(logger)
-
 	
 	router := routers.SetupRouter(logger)
 	router.Run(":8080")

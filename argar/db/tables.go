@@ -23,10 +23,10 @@ func CreateTables(logger *slog.Logger) {
 	// Create Tables
 	db.AutoMigrate(&models.User{})
 	db.AutoMigrate(&models.Document{})
-	db.AutoMigrate(&models.Model{})
+	db.AutoMigrate(&models.ModelAi{})
 	db.AutoMigrate(&models.Chat{})
 	db.AutoMigrate(&models.Chunk{})
 	db.AutoMigrate(&models.Request{})
 	db.AutoMigrate(&models.Response{})
-	db.AutoMigrate(&models.Config{})
+	db.AutoMigrate(&models.Configuration{})
 }
